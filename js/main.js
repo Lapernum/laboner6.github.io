@@ -18,6 +18,7 @@ import { initIntro } from "./intro.js";
 import { initLanguage, t } from "./i18n.js";
 import { initLogoEgg } from "./logo-egg.js?v=20261113-1";
 import { initTheme } from "./theme.js";
+import { trackReferral } from "./stats.js";
 import { initAdminLink } from "./admin.js";
 import { copyText, readTargetFromUrl, toast } from "./ui.js";
 
@@ -380,6 +381,7 @@ function wireInteractions() {
   const referralCopy = $("#copyReferral");
   if (referralCopy) {
     referralCopy.addEventListener("click", async () => {
+      trackReferral("copy");
       const code =
         $("#referralCode")?.textContent?.trim() || "STAR-9QY5-G45N";
       const ok = await copyText(code);
@@ -395,6 +397,11 @@ function wireInteractions() {
         }, 1200);
       }
     });
+  }
+
+  const referralCta = $(".about-referral-cta");
+  if (referralCta) {
+    referralCta.addEventListener("click", () => trackReferral("enlist"));
   }
 
   const outro = $("#outro");

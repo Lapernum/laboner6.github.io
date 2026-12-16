@@ -302,7 +302,21 @@ https://lapernum.site/?targetId=365
 
 ---
 
-## 12. 致谢
+## 12. 推荐码点击统计
+
+个人简介页推荐码卡片上的「复制推荐码」和「注册按钮」会静默向 `/api/track` 上报点击；文件在 `js/stats.js`。
+
+统计后端在 `worker/`，是一个可选的 Cloudflare Worker + SQLite Durable Object。部署后打开：
+
+```text
+https://lapernum.site/stats
+```
+
+输入 `STATS_TOKEN` 可以看到两个按钮的点击次数和独立访客数。后台页面不从前台露出，Worker 未部署时上报静默失败，不影响页面。具体部署步骤见 [worker/README.md](worker/README.md)。
+
+---
+
+## 13. 致谢
 
 设计建议与支持：GrakePCH、BoFone、澄风拌果汁。
 

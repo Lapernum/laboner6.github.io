@@ -9,3 +9,5 @@ admin/cache/
 .DS_Store
 Thumbs.db
 ImageInfo.json.bak
+worker/.dev.vars
+worker/.wrangler/

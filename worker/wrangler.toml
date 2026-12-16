@@ -1,0 +1,18 @@
+name = "lapernum-referral-stats"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# These routes intercept only the stats API and the private dashboard.
+# Everything else stays on GitHub Pages.
+routes = [
+  { pattern = "lapernum.site/api/*", zone_name = "lapernum.site" },
+  { pattern = "lapernum.site/stats", zone_name = "lapernum.site" }
+]
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]
