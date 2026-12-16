@@ -44,7 +44,7 @@ export class Counter {
       state[event].clicks = (Number(state[event].clicks) || 0) + 1;
       if (
         typeof body.visitor === "string" &&
-        /^[a-zA-Z0-9_-]{8,64}$/.test(body.visitor) &&
+        /^[a-zA-Z0-9][a-zA-Z0-9_-]{7,63}$/.test(body.visitor) &&
         Object.keys(state[event].visitors).length < MAX_VISITORS
       ) {
         state[event].visitors[body.visitor] = 1;

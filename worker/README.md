@@ -20,16 +20,18 @@
 
 - Cloudflare 账号
 - `lapernum.site` 这个 zone 在同一个 Cloudflare 账号下
-- Node.js 18+
+- Node.js 18+（Wrangler 最新版要求 Node 22.19+；如果本机是 Node 18/20，用下面的 `wrangler@3.114.0` 命令）
 
-在项目根目录执行：
+在项目根目录执行（Node 18/20）：
 
 ```bash
 cd worker
-npx wrangler login
-npx wrangler deploy
-npx wrangler secret put STATS_TOKEN --config wrangler.toml
+npx wrangler@3.114.0 login
+npx wrangler@3.114.0 deploy
+npx wrangler@3.114.0 secret put STATS_TOKEN --config wrangler.toml
 ```
+
+如果本机是 Node 22.19+，把上面的 `wrangler@3.114.0` 换成 `wrangler` 即可。
 
 > 先 `deploy` 是为了让 Worker 和 Durable Object 创建出来；随后 `secret put` 会重新上版本并写入口令。口令请用长随机字符串，例如 `openssl rand -hex 32`。
 
