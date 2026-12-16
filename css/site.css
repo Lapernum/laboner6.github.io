@@ -6,7 +6,7 @@
 /* ---------- Fonts ------------------------------------------------------- */
 @font-face {
   font-family: "Outfit";
-  src: url("../assets/fonts/Outfit.woff2?v=20261216-1") format("woff2");
+  src: url("../assets/fonts/Outfit.woff2?v=20261216-2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("../assets/fonts/NotoSansSC.woff2?v=20261216-1") format("woff2");
+  src: url("../assets/fonts/NotoSansSC.woff2?v=20261216-2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: "Noto Sans TC";
-  src: url("../assets/fonts/NotoSansTC.woff2?v=20261216-1") format("woff2");
+  src: url("../assets/fonts/NotoSansTC.woff2?v=20261216-2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -1142,6 +1142,28 @@ html[data-lang="en"] .about-scroll .about-title-en {
   align-items: center;
   justify-content: space-between;
   gap: 10px 14px;
+}
+
+.about-referral-headline {
+  margin: 0.65rem 0 0 !important;
+  color: var(--about-ink);
+  font-family: "Outfit", var(--font-cn) !important;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem) !important;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.about-referral-headline [data-zh],
+.about-referral-headline [data-en] {
+  display: block;
+}
+
+html[data-lang="both"] .about-referral-headline [data-en] {
+  margin-top: 0.15rem;
+  color: var(--about-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .about-referral-kicker {
