@@ -65,7 +65,14 @@ curl -H "Authorization: Bearer YOUR_STATS_TOKEN" \
   https://lapernum.site/api/stats
 ```
 
-注意这两条 curl 会真的增加计数；正式站上测试后如果不想要这两次记录，目前需要清空 Durable Object 数据。
+注意这两条 curl 会真的增加计数；正式站上测试后如果需要清空，可以调用需要口令的重置接口：
+
+```bash
+curl -X POST -H "Authorization: Bearer YOUR_STATS_TOKEN" \
+  https://lapernum.site/api/reset
+```
+
+重置后点击次数和独立访客都会回到 0。
 
 ## 本地开发
 

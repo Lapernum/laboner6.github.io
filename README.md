@@ -314,6 +314,13 @@ https://lapernum.site/stats
 
 输入 `STATS_TOKEN` 可以看到两个按钮的点击次数和独立访客数。后台页面不从前台露出，Worker 未部署时上报静默失败，不影响页面。具体部署步骤见 [worker/README.md](worker/README.md)。
 
+需要清零统计时，用口令调用重置接口：
+
+```bash
+curl -X POST -H "Authorization: Bearer YOUR_STATS_TOKEN" \
+  https://lapernum.site/api/reset
+```
+
 ---
 
 ## 13. 致谢

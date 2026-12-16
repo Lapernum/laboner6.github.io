@@ -64,6 +64,15 @@ export class Counter {
       });
     }
 
+    if (request.method === "POST" && url.pathname === "/reset") {
+      await this.state.storage.put("state", {
+        copy: { clicks: 0, visitors: {} },
+        enlist: { clicks: 0, visitors: {} },
+        updatedAt: null,
+      });
+      return json({ ok: true });
+    }
+
     return json({ ok: false, error: "not-found" }, 404);
   }
 }
@@ -98,15 +107,22 @@ export default {
       if (!env.STATS_TOKEN) {
         return json({ ok: false, error: "stats-token-not-configured" }, 503);
       }
-      const auth = request.headers.get("Authorization") || "";
-      const supplied = auth.startsWith("Bearer ")
-        ? auth.slice("Bearer ".length).trim()
-        : "";
-      if (!safeEqual(supplied, env.STATS_TOKEN)) {
+      if (!authorized(request, env)) {
         return json({ ok: false, error: "unauthorized" }, 401);
       }
       const stub = env.COUNTER.get(env.COUNTER.idFromName("main"));
       return stub.fetch("https://counter/read");
+    }
+
+    if (pathname === "/api/reset" && request.method === "POST") {
+      if (!env.STATS_TOKEN) {
+        return json({ ok: false, error: "stats-token-not-configured" }, 503);
+      }
+      if (!authorized(request, env)) {
+        return json({ ok: false, error: "unauthorized" }, 401);
+      }
+      const stub = env.COUNTER.get(env.COUNTER.idFromName("main"));
+      return stub.fetch("https://counter/reset", { method: "POST" });
     }
 
     if (pathname === "/stats" && request.method === "GET") {
@@ -144,6 +160,14 @@ function json(data, status = 200) {
       "cache-control": "no-store",
     },
   });
+}
+
+function authorized(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  const supplied = auth.startsWith("Bearer ")
+    ? auth.slice("Bearer ".length).trim()
+    : "";
+  return safeEqual(supplied, env.STATS_TOKEN);
 }
 
 function safeEqual(a, b) {
