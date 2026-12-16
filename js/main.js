@@ -385,8 +385,8 @@ function wireInteractions() {
       const ok = await copyText(code);
       toast(
         ok
-          ? t("邀请码已复制", "Referral code copied")
-          : t("复制失败，请手动选择邀请码", "Copy failed; select the code manually")
+          ? t("推荐码已复制", "Referral code copied")
+          : t("复制失败，请手动选择推荐码", "Copy failed; select the code manually")
       );
       if (ok) {
         referralCopy.classList.add("is-copied");
