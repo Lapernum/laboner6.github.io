@@ -6,7 +6,7 @@
 /* ---------- Fonts ------------------------------------------------------- */
 @font-face {
   font-family: "Outfit";
-  src: url("../assets/fonts/Outfit.woff2?v=20261113-1") format("woff2");
+  src: url("../assets/fonts/Outfit.woff2?v=20261216-1") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("../assets/fonts/NotoSansSC.woff2?v=20261113-1") format("woff2");
+  src: url("../assets/fonts/NotoSansSC.woff2?v=20261216-1") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: "Noto Sans TC";
-  src: url("../assets/fonts/NotoSansTC.woff2?v=20261113-1") format("woff2");
+  src: url("../assets/fonts/NotoSansTC.woff2?v=20261216-1") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -960,6 +960,21 @@ body.is-ready .intro-main > :nth-child(6) {
 .intro.is-about-open .about-scroll > :nth-child(8) {
   transition-delay: 0.47s;
 }
+.intro.is-about-open .about-scroll > :nth-child(9) {
+  transition-delay: 0.52s;
+}
+.intro.is-about-open .about-scroll > :nth-child(10) {
+  transition-delay: 0.57s;
+}
+.intro.is-about-open .about-scroll > :nth-child(11) {
+  transition-delay: 0.62s;
+}
+.intro.is-about-open .about-scroll > :nth-child(12) {
+  transition-delay: 0.67s;
+}
+.intro.is-about-open .about-scroll > :nth-child(13) {
+  transition-delay: 0.72s;
+}
 
 .about-scroll::-webkit-scrollbar {
   width: 4px;
@@ -1094,6 +1109,193 @@ html[data-lang="en"] .about-scroll .about-title-en {
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+}
+
+/* Referral invitation card ------------------------------------------------ */
+.about-referral {
+  position: relative;
+  margin: 0 0 clamp(1.2rem, 2.4vh, 1.8rem);
+  padding: clamp(1rem, 1.5vw, 1.25rem);
+  overflow: hidden;
+  border: 1px solid var(--about-line);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 100% 0%, var(--about-card), transparent 58%),
+    linear-gradient(145deg, var(--about-card), transparent 82%);
+}
+
+.about-referral::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 2px;
+  border-radius: 99px;
+  background: var(--about-ink);
+  opacity: 0.7;
+}
+
+.about-referral-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.about-referral-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 !important;
+  color: var(--about-muted) !important;
+  font-family: "Outfit", var(--font-cn) !important;
+  font-size: 8px !important;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+}
+
+.about-referral-kicker svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.about-referral-bonus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--about-line);
+  border-radius: 99px;
+  background: var(--about-card);
+  color: var(--about-ink);
+  font-family: "Outfit", var(--font-cn);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.about-referral-bonus::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.about-referral-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-top: 0.7rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--about-line);
+}
+
+.about-referral-code {
+  color: var(--about-ink);
+  font-family: "Outfit", var(--font-cn);
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.about-referral-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--about-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--about-ink);
+  font-family: "Outfit", var(--font-cn);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.about-referral-copy:hover {
+  background: var(--about-card);
+  transform: translateY(-1px);
+}
+
+.about-referral-copy:active {
+  transform: translateY(0);
+}
+
+.about-referral-copy.is-copied {
+  color: var(--about-bg);
+  background: var(--about-ink);
+}
+
+.about-referral-copy svg {
+  width: 13px;
+  height: 13px;
+}
+
+.about-referral-body {
+  margin-top: 0.75rem;
+}
+
+.about-referral-body p {
+  margin: 0 !important;
+  color: var(--about-ink);
+  font-family: "Outfit", var(--font-cn) !important;
+  font-size: 0.74rem !important;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+.about-referral-body .about-en {
+  margin-top: 0.35rem !important;
+  color: var(--about-muted) !important;
+  font-size: 0.69rem !important;
+}
+
+.about-referral-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 0.9rem;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--about-ink);
+  color: var(--about-bg) !important;
+  font-family: "Outfit", var(--font-cn);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none !important;
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.about-referral-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.about-referral-cta svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
 
 .about-note {
